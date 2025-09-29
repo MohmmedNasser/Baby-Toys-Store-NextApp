@@ -1,3 +1,4 @@
+import { CartData } from "@/types";
 import { gql, GraphQLClient } from "graphql-request";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL : '';
@@ -34,6 +35,7 @@ const getProducts = async () => {
                 url
             }
             categories {
+                id
                 name
             }
         }
@@ -68,8 +70,28 @@ const getProductBySlug = async (slug: string) => {
     const result = await client.request(query)
     return result;
 }
+
+
+const addToCart = async (data: CartData) => {
+    const query = gql`
+        mutation AddToCart {
+            createShoppingCart(
+                data:  { productName: "${data.productName}", price: ${data.price}, productDescription: "${data.productDescription}", email: "${data.email} ", productImage: {connect: {id: "${data.productImageId} "}}, quantity: ${data.quantity}}
+            ) {
+                id
+            }
+            publishManyShoppingCarts(to: PUBLISHED) {
+                count
+            }
+        }
+    `
+    const result = await client.request(query)
+    return result;
+}
+
 export {
     getCategory,
     getProducts,
-    getProductBySlug
+    getProductBySlug,
+    addToCart
 }

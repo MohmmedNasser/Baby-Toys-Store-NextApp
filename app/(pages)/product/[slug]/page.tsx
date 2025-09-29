@@ -28,6 +28,7 @@ import Link from "next/link";
 const ProductDetails = () => {
     const [loading, setLoading] = useState(true);
     const [product, setProduct] = useState<Product | null>(null);
+    const [quantity, setQuantity] = useState(1);
     const { slug } = useParams();
 
     const socialMedia = [
@@ -54,12 +55,14 @@ const ProductDetails = () => {
     ];
 
     useEffect(() => {
-        getProductBySlug(slug as string).then((res) => {
-            setProduct(res.products[0]);
-            setLoading(false);
-            console.log(product);
-        });
-    }, [product, slug]);
+        setLoading(true);
+        getProductBySlug(slug as string)
+            .then((res) => {
+                setProduct(res.products[0]);
+                setLoading(false);
+            })
+            .catch(() => setLoading(false));
+    }, [slug]);
 
     if (loading) {
         return (
@@ -152,15 +155,26 @@ const ProductDetails = () => {
 
                         <div className="flex items-center gap-3 mt-7">
                             <div className="border-3 flex items-center  border-[#0F83B2] rounded-2xl">
-                                <button className="w-12 h-12 text-3xl flex items-center justify-center cursor-pointer text-gray-600">
+                                <button
+                                    className="w-12 h-12 text-3xl flex items-center justify-center cursor-pointer text-gray-600"
+                                    onClick={() => setQuantity(quantity - 1)}
+                                    disabled={quantity <= 1}
+                                >
                                     <Minus size={18} />
                                 </button>
                                 <input
                                     type="number"
-                                    value={1}
+                                    value={quantity}
+                                    onChange={(e) =>
+                                        setQuantity(parseInt(e.target.value))
+                                    }
+                                    min={1}
                                     className="w-10 h-12 text-center outline-0 border-none [-moz-appearance:_textfield] [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none"
                                 />
-                                <button className="w-12 h-12 text-3xl flex items-center justify-center cursor-pointer text-gray-600">
+                                <button
+                                    className="w-12 h-12 text-3xl flex items-center justify-center cursor-pointer text-gray-600"
+                                    onClick={() => setQuantity(quantity + 1)}
+                                >
                                     <Plus size={18} />
                                 </button>
                             </div>

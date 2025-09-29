@@ -40,10 +40,10 @@ const Header = () => {
                                     height={53}
                                 />
                             </Link>
-                            <nav className="flex items-center gap-8">
+                            <nav className="hidden md:flex items-center gap-8 ">
                                 <Link
                                     href={"/"}
-                                    className="px-2 py-1 text-main hover:text-primary transition duration-300 text-md font-normal"
+                                    className="px-2 py-1 text-main hover:text-primary transition duration-300 text-md font-bold"
                                 >
                                     Home
                                 </Link>

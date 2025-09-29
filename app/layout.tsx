@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "./_components/Header";
 import localFont from "next/font/local";
 import { Providers } from "./providers";
+import Footer from "./_components/Footer";
 
 const comfortaa = Comfortaa({
     variable: "--font-comfortaa",
@@ -51,6 +52,7 @@ export default function RootLayout({
                 <Providers>
                     <Header />
                     {children}
+                    <Footer />
                 </Providers>
             </body>
         </html>

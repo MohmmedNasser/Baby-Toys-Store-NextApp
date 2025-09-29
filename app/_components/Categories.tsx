@@ -37,7 +37,7 @@ const Categories = () => {
                     <h6 className="text-3xl text-main font-bold font-chalkboardse mb-2">
                         Find the Perfect Toy
                     </h6>
-                    <p className="text-gray-800">Our Collections</p>
+                    <p className="text-gray-800 font-medium">Our Collections</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mt-12">
                     {categories &&

@@ -16,8 +16,9 @@ export interface Product {
         url: string;
     };
     categories: {
+        id: string;
         name: string;
-    };
+    }[];
 }
 
 const List = () => {
